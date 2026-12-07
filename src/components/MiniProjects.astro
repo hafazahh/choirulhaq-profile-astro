@@ -66,6 +66,17 @@ const miniProjects: MiniProject[] = [
     fallbackDesc:
       "Marketplace produk digital buatan sendiri — dari simulator sirkuit logic hingga tools produktivitas. Setiap produk lahir dari kebutuhan nyata, dikembangkan dengan teliti, dan didukung dokumentasi lengkap. Beli langsung, unduh instan, pakai selamanya.",
   },
+  {
+    titleKey: "miniproject.compareSaham.title",
+    descKey: "miniproject.compareSaham.desc",
+    techStack: ["Astro", "Cloudflare Worker", "D1", "Hono", "Yahoo Finance API", "Cron Trigger"],
+    link: "https://saham.choirulhaq.com",
+    badge: "STOCK",
+    badgeColor: "bg-green-600",
+    fallbackTitle: "CompareSaham",
+    fallbackDesc:
+      "Aplikasi perbandingan emiten saham: bandingkan 2–4 saham IHSG & AS secara berdampingan (harga, fundamental, chart 2 tahun) plus mesin skor 5 faktor per profil risiko (konservatif/moderat/agresif) dengan simulasi alokasi dana dan proyeksi P10/median/P90 versus deposito. Data harga diambil otomatis setiap 15 menit oleh cron trigger; setiap angka menampilkan sumber dan tanggal ambilnya, dan UI jujur menandai data tertunda.",
+  },
 ];
 ---
 
