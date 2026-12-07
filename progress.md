@@ -55,3 +55,33 @@ X-Frame-Options, Permissions-Policy, COOP, CORP. Grade jatuh A+ → D.
 - Phase 4 (narasi): python.astro dapat narasi intro + konteks edukatif per topik.
 - Phase 5 (sitemap+robots): public/sitemap.xml dan public/robots.txt dibuat.
 - Build sukses. Verifikasi HTML: canonical, meta, sitemap, robots, narasi — semua ter-render.
+## 2026-12-07 — Card Mini Project CompareSaham (commit `3d52623`)
+
+Sumber repo: `gh repo clone hafazahh/choirulhaq-profile-astro`. Folder
+`~/GoogleDrive/AhliPemrograman/astro-profile/` ternyata SALAH — isinya salinan
+lapuk (placeholder "Sultan", `site: https://sultan.example.com`, proyek dummy
+"E-Commerce Platform"/"Aplikasi Cuaca"). Sumber yang benar ada di GitHub.
+
+**Isi card** (`src/components/MiniProjects.astro` + `src/i18n/dictionaries.ts`):
+- entry keenam: badge `STOCK`, `badgeColor: bg-green-600`, link
+  `https://saham.choirulhaq.com`
+- techStack: Astro, Cloudflare Worker, D1, Hono, Yahoo Finance API, Cron Trigger
+- key i18n `miniproject.compareSaham.title/desc` — **ditulis di id DAN en**.
+  Kalau hanya satu bahasa, `LanguageSwitcher` (client-side) menampilkan teks
+  mentah/key ke situs lain.
+
+**Deskripsi hanya memuat yang benar-benar ada di aplikasi** — 2–4 saham IHSG &
+AS, skor 5 faktor per profil risiko, proyeksi P10/**median**/P90 vs deposito,
+cron 15 menit, UI jujur menandai data tertunda. Nol klaim yang tak didukung
+kode CompareSaham. Salah tulis pertama "P10/manual/P90" diperbaiki jadi median.
+
+**Verifikasi (bukan self-report):**
+- `npm install` bersih → `npm run build` sukses (18 halaman)
+- `dist/index.html`: `CompareSaham` ada, `href="https://saham.choirulhaq.com"`,
+  `bg-green-600`, tag `>Yahoo Finance API<` + `>Cron Trigger<`
+- live `https://choirulhaq.com/?probe=CS1` → HTTP 200, card + link + tag hadir
+- `https://saham.choirulhaq.com/` → 200 (target link hidup)
+- 6 header keamanan tetap terkirim → grade A+ tidak terpengaruh
+- `python3 check_headers.py dist/_headers` → exit 0; `diff public/_headers
+  dist/_headers` → identik
+- Push `92508b3..3d52623`; user konfirmasi ID dan EN berfungsi
